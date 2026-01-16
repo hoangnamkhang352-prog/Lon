@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>iPhone System Critical Failure</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <style>
+        body {
+            background-color: black;
+            color: #FF0000; /* Màu đỏ của lỗi */
+            font-family: 'SF Pro Display', sans-serif; /* Font iOS */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden; /* Quan trọng để tránh scroll khi crash */
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: blinker 0.5s linear infinite; /* Chữ nhấp nháy */
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .progress-bar-container {
+            width: 80%;
+            background-color: #330000;
+            border: 2px solid #FF0000;
+            margin-top: 30px;
+            height: 30px;
+            overflow: hidden; /* Hide overflow for progress */
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #FF0000;
+            animation: fillProgress 10s forwards linear; /* Giả tiến trình */
+        }
+        .glitch {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.5;
+            z-index: 100;
+        }
+        .glitch::before, .glitch::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0) 50%, #FF0000 50%), linear-gradient(to right, #FF0000 0%, transparent 1%, #00FF00 1%, transparent 2%, #0000FF 2%, transparent 3%);
+            background-size: 100% 2px, 2px 100%;
+            animation: glitchEffect 0.1s infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.3; }
+        }
+        @keyframes fillProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        @keyframes glitchEffect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="glitch"></div> <h1>[!!!] CRITICAL SYSTEM FAILURE [!!!]</h1>
+    <p>ERROR: Phát hiện xâm nhập mức độ 9. Hệ thống iOS đã bị vô hiệu hóa.</p>
+    <p>Tất cả dữ liệu cá nhân (Ảnh, Danh bạ, Tin nhắn) đang được tải lên máy chủ lạ.</p>
+    <p>Vui lòng không tắt máy. Thao tác này có thể dẫn đến hỏng phần cứng vĩnh viễn.</p>
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <p id="progressText">Đang khóa hệ điều hành... 0%</p>
+
+    <script>
+        let progress = 0;
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        const interval = setInterval(() => {
+            progress += Math.floor(Math.random() * 5) + 1; // Tăng ngẫu nhiên
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                progressText.textContent = "Đang khóa hệ điều hành... 100% (Hoàn tất)";
+                
+                setTimeout(() => {
+                    // Trigger crash/respring mạnh nhất có thể trên iOS
+                    // Bằng cách tạo một lượng lớn các thẻ iframe hoặc kích hoạt loop cảnh báo liên tục
+                    console.log("Kích hoạt crash...");
+                    let counter = 0;
+                    while(counter < 1000) { // Tạo hàng nghìn iframe ẩn
+                        const iframe = document.createElement('iframe');
+                        iframe.style.display = 'none';
+                        iframe.src = 'about:blank'; // Hoặc một URL nặng
+                        document.body.appendChild(iframe);
+                        counter++;
+                    }
+                    // Ngoài ra, có thể thêm alert loop để làm cứng máy
+                    // while(true) { alert("ERROR: System Overload!"); } // Bỏ comment nếu muốn siêu ác
+                }, 2000); // Đợi 2 giây sau khi full progress rồi crash
+            }
+            progressBar.style.width = progress + '%';
+            progressText.textContent = `Đang khóa hệ điều hành... ${progress}%`;
+        }, 300); // Cập nhật mỗi 0.3 giây
+    </script>
+</body>
+</html>
